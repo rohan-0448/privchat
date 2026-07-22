@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Contact me at rohan@example.com.",
+    "expected": [{"text": "rohan@example.com", "label": "EMAIL"}]
+  },
+  {
+    "text": "My Indian phone number is +91 98765 43210.",
+    "expected": [{"text": "+91 98765 43210", "label": "PHONE"}]
+  },
+  {
+    "text": "PAN: ABCDE1234F",
+    "expected": [{"text": "ABCDE1234F", "label": "PAN"}]
+  },
+  {
+    "text": "Aadhaar test value: 1234 5678 9012",
+    "expected": [{"text": "1234 5678 9012", "label": "AADHAAR"}]
+  },
+  {
+    "text": "The service is reachable at 192.168.1.10.",
+    "expected": [{"text": "192.168.1.10", "label": "IP_ADDRESS"}]
+  },
+  {
+    "text": "Use test card 4242 4242 4242 4242.",
+    "expected": [{"text": "4242 4242 4242 4242", "label": "CREDIT_CARD"}]
+  },
+  {
+    "text": "This tracking number 4242 4242 4242 4241 is not a card.",
+    "expected": []
+  }
+]

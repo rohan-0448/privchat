@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PrivChat detects and sanitizes PII before prompts reach a locally hosted LLM.">
+  <title>PrivChat · Privacy-Aware LLM Interface</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOCAL-FIRST AI</p>
+        <h1>PrivChat</h1>
+      </div>
+      <div class="status" id="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Checking local services…</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">Sensitive text stays on your machine</span>
+        <h2>Sanitize prompts before they reach the model.</h2>
+        <p>
+          PrivChat combines deterministic identifier rules with spaCy NER,
+          replaces detected values with stable placeholders, and sends only the
+          sanitized prompt to a locally hosted Ollama model.
+        </p>
+      </div>
+      <div class="privacy-card">
+        <span>Pipeline</span>
+        <strong>Detect → Mask → Generate</strong>
+        <small>No server-side chat history</small>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <article class="panel chat-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CHAT</p>
+            <h3>Private workspace</h3>
+          </div>
+          <label class="model-field" for="modelInput">
+            <span>Ollama model</span>
+            <input id="modelInput" value="llama3.2:1b" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="message system-message">
+            Enter a prompt containing a name, email, phone number, PAN, Aadhaar,
+            IP address, or payment-card number to inspect the privacy pipeline.
+          </div>
+        </div>
+
+        <div class="composer">
+          <label class="sr-only" for="messageInput">Message</label>
+          <textarea id="messageInput" rows="4" maxlength="10000" placeholder="Example: Email Rohan at rohan@example.com about the Delhi meeting."></textarea>
+          <div class="composer-footer">
+            <span id="characterCount">0 / 10000</span>
+            <button id="sendButton" type="button">Sanitize &amp; send</button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="panel inspection-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PRIVACY INSPECTION</p>
+            <h3>Detected entities</h3>
+          </div>
+          <span class="count-badge" id="entityCount">0</span>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          PII findings and placeholders will appear here.
+        </div>
+
+        <div id="inspectionContent" hidden>
+          <div class="sanitized-block">
+            <span>Sanitized prompt sent to Ollama</span>
+            <code id="sanitizedMessage"></code>
+          </div>
+          <div class="entity-list" id="entityList"></div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>FastAPI · spaCy · Ollama</span>
+      <a href="/docs" target="_blank" rel="noreferrer">Open API docs</a>
+    </footer>
+  </main>
+</body>
+</html>
